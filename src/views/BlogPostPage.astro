@@ -20,7 +20,7 @@ const otherPath = translation ? localizePath(`/blog/${translation}/`, other) : u
 const alternates = { [lang]: selfPath, ...(otherPath && { [other]: otherPath }) }
 
 const site = 'https://orlandobricenob.com'
-const ogImage = cover ? new URL(cover.src, site).href : `${site}/og-meta.png`
+const ogImage = cover ? new URL(cover.src, site).href : `${site}/meta-og.png`
 const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'BlogPosting',
