@@ -26,7 +26,7 @@ const {
 } = Astro.props
 const site = 'https://orlandobricenob.com'
 // JPG (~80 KB): WhatsApp and other mobile apps drop heavy or WebP cards and fall back to the favicon.
-const ogImage = image ?? `${site}/meta-og.jpg`
+const ogImage = image ?? `${site}/${lang === 'es' ? 'meta-og-es.jpg' : 'meta-og.jpg'}`
 const ogType = ogImage.endsWith('.png') ? 'image/png' : ogImage.endsWith('.webp') ? 'image/webp' : 'image/jpeg'
 const url = new URL(Astro.url.pathname, site).href
 const basePath = Astro.url.pathname.replace(/^\/es(?=\/|$)/, '') || '/'

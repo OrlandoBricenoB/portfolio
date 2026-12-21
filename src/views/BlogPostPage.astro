@@ -22,7 +22,7 @@ const alternates = { [lang]: selfPath, ...(otherPath && { [other]: otherPath }) 
 const site = 'https://orlandobricenob.com'
 // Covers are WebP; social cards need a JPG copy (WhatsApp and others ignore WebP).
 const ogCover = cover && (await getImage({ src: cover, format: 'jpg', width: 1200, height: 630, quality: 82 }))
-const ogImage = ogCover ? new URL(ogCover.src, site).href : `${site}/meta-og.jpg`
+const ogImage = ogCover ? new URL(ogCover.src, site).href : undefined
 const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'BlogPosting',
