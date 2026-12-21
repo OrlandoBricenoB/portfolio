@@ -25,7 +25,9 @@ const {
   description = '¡Hola! Soy Orlando Briceño, fundador de Gadmin y emprendedor. Quiero ayudar a las personas, es por eso que creé las herramientas de Gadmin.',
 } = Astro.props
 const site = 'https://orlandobricenob.com'
-const ogImage = image ?? `${site}/meta-og.png`
+// JPG (~80 KB): WhatsApp and other mobile apps drop heavy or WebP cards and fall back to the favicon.
+const ogImage = image ?? `${site}/meta-og.jpg`
+const ogType = ogImage.endsWith('.png') ? 'image/png' : ogImage.endsWith('.webp') ? 'image/webp' : 'image/jpeg'
 const url = new URL(Astro.url.pathname, site).href
 const basePath = Astro.url.pathname.replace(/^\/es(?=\/|$)/, '') || '/'
 ---
@@ -38,9 +40,9 @@ const basePath = Astro.url.pathname.replace(/^\/es(?=\/|$)/, '') || '/'
     <meta name="title" content={title} />
     <meta name="description" content={description} />
 
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
-    <link rel="icon" href="/favicon.ico" sizes="48x48" />
     <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
     <link rel="icon" type="image/png" sizes="192x192" href="/android-chrome-192x192.png" />
     <link rel="icon" type="image/png" sizes="512x512" href="/android-chrome-512x512.png" />
@@ -70,12 +72,19 @@ const basePath = Astro.url.pathname.replace(/^\/es(?=\/|$)/, '') || '/'
     <meta property="og:url" content={url} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
+    <meta property="og:site_name" content="Orlando Briceño" />
+    <meta property="og:locale" content={lang === 'es' ? 'es_ES' : 'en_US'} />
     <meta property="og:image" content={ogImage} />
-    <meta property="twitter:card" content="summary_large_image" />
-    <meta property="twitter:url" content={url} />
-    <meta property="twitter:title" content={title} />
-    <meta property="twitter:description" content={description} />
-    <meta property="twitter:image" content={ogImage} />
+    <meta property="og:image:secure_url" content={ogImage} />
+    <meta property="og:image:type" content={ogType} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={title} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:url" content={url} />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
 
     <script data-token="pk_MdHvO-Cqg1CzZK0_" src="https://api.usemigas.com/migas.js" defer></script>
   </head>
